@@ -1,0 +1,22 @@
+{
+  "title": "PHYBORA",
+  "export_date": "2026-12-13",
+  "files": {
+    ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "README.md": "2be9474e728fd2e848b22a08bfe3eaf13b238a911b11cc0247b7a8d7502fd484",
+    "SOURCE_NOTES.md": "4b60c54c1958de97579e42644b8444168f45dfa4adcc662e7c1d5c7049f1d804",
+    "app.js": "ee25b5a69f39b2581feb742ee88e6f359b198d31a16d4caff02e6fe9846bc76b",
+    "assets/ace-transparent.png": "a63eb1df271a6ed3294588eccde0ebca59a334188363574066ad283ebe4789b0",
+    "assets/ecxplain-logo.png": "32e02b066223aa8b8d6f952928eed431e1d35e1deb3cb7ce41977d05c09c3d14",
+    "assets/gnbg-mark.png": "3385f8816834c7caf1ff625036c96e1da1fbac938131ead93f766c52bf1e2ad6",
+    "assets/phybora-mark.png": "47297741631e106d25701a9ed155eda4029589f6991c20a2e644684736a31c96",
+    "assets/rohit.jpg": "77470b9150cf8c4ce61bfd58fc3d171e195ec19a7868050c20b9c7f5dafcb395",
+    "citations/phybora.bib": "2656f4582d22d0dd17d7c7681a15550333b1d59f68d841136bfc648b7fc04038",
+    "citations/phybora.json": "351162f69efe70c4714a11a543bcf1d45edb133f39a1f25c975cb8e1b9e8d071",
+    "citations/phybora.ris": "533bf0d949ad7d41c5119222cb2e875c4d5419b02f95b4855374ee05b774c988",
+    "citations/phybora.txt": "e6433ae82ff9cffc5a767bf879a43f3c9b349437a467f46af1616a13d7cda1b2",
+    "content.js": "bb20d621c1143e7003300f8042ef7f62f7597d907f391145bef45c03b9633fc1",
+    "index.html": "8f5d56a044e0e66d896ccba8f2ce5ff725082bbe9bcfef5493f9a48ee5b7d2d5",
+    "styles.css": "4c68056f5edeb68a9256fead401c2af78cbadfd2a3192c0053b30c388dedaafd"
+  }
+}

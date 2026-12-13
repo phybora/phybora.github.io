@@ -1,0 +1,1 @@
+Salgotra, R. (2026). PHYBORA: A physics-derived benchmark generator for optimization regime analysis [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2612.08162

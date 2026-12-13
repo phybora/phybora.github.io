@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b171c">
+  <meta name="description" content="PHYBORA is a configurable physics-derived benchmark generator for optimization regime analysis. Explore five energy families, controlled representations, code and research.">
+  <meta property="og:title" content="PHYBORA — Physics, landscapes and optimization">
+  <meta property="og:description" content="Five physical-energy families. Interpretable controls. A different way to investigate optimizer behavior.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://phybora.github.io/">
+  <title>PHYBORA — Physics, landscapes and optimization</title>
+  <link rel="icon" href="assets/phybora-mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="PHYBORA home"><img src="assets/phybora-mark.png" alt=""><span>PHYBORA<small>PHYSICS × OPTIMIZATION</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#approach">The approach</a><a href="#families">Energy families</a><a href="#resources">Resources</a>
+      <a class="nav-code" href="https://github.com/rohitsalgotra/PHYBORA" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Source code</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>PHYSICS. LANDSCAPES. SEARCH.</p>
+        <h1 id="hero-title">Where physics<br>becomes a<br><em>benchmark.</em></h1>
+        <p class="hero-description">Interpretable energy landscapes for understanding how optimizers search, adapt and respond to different problem regimes.</p>
+        <div class="actions"><a class="button primary" href="#families">Explore the families</a><a class="button quiet" href="https://arxiv.org/abs/2612.08162" target="_blank" rel="noopener noreferrer">Read the paper <span class="file-icon" aria-hidden="true"></span></a></div>
+        <p class="hero-definition"><strong>PHYBORA</strong><span>PHYsics-derived Benchmark for<br>Optimization Regime Analysis</span></p>
+      </div>
+      <div class="hero-art" aria-label="Illustrative energy landscape">
+        <div class="art-top"><span>THE SHAPE OF A SEARCH</span><span class="art-index">V(u)</span></div>
+        <canvas id="hero-landscape" aria-label="A three-dimensional illustration of a multiwell energy landscape"></canvas>
+        <div class="landscape-note"><span class="amber-dot"></span><span>Energy basins. Barriers. Interactions.</span></div>
+        <div class="art-bottom"><span>PHYSICAL MECHANISMS<br><strong>Computational landscapes</strong></span><span class="art-coordinate">x₁ &nbsp; x₂ &nbsp; E</span></div>
+      </div>
+    </section>
+    <div class="principles wrap" aria-label="Generator principles"><div><span class="principle-icon">V</span><p><strong>Physics-derived sources</strong><span>Five configurable energy families</span></p></div><div><span class="principle-icon">◎</span><p><strong>Known global optima</strong><span>A reference point for every instance</span></p></div><div><span class="principle-icon">Φ</span><p><strong>Controlled representations</strong><span>Geometry with mathematical structure</span></p></div></div>
+
+    <section id="approach" class="section wrap approach">
+      <div class="section-heading"><div><p class="eyebrow muted">A MECHANISM BEHIND THE LANDSCAPE</p><h2>Change the source.<br>Or change the perspective.</h2></div><p>PHYBORA separates physical-source variation from coordinate representation. Study a different energy mechanism, or examine the same source through a different geometry.</p></div>
+      <div class="approach-grid"><article><span class="small-label">SOURCE VARIATION</span><h3>What makes a problem difficult?</h3><p>Adjust stiffness, coupling, barriers, pinning and well structure. The controls connect landscape changes to identifiable energy terms.</p><div class="control-tags"><span>Energy family</span><span>Dimension</span><span>Physical controls</span><span>Source seed</span></div></article><article><span class="small-label mint">REPRESENTATION VARIATION</span><h3>How does a solver respond to geometry?</h3><p>Keep the physical source fixed and apply smooth, invertible, volume-preserving maps. Compare optimizer responses across equivalent representations.</p><div class="control-tags"><span>Placement</span><span>Map pattern</span><span>Map strength</span><span>Geometry seed</span></div></article></div>
+      <details class="math-details"><summary>Inside the mathematical construction <span class="expand-symbol" aria-hidden="true"></span></summary><div class="math-body"><div class="equation" aria-label="F sub Phi of x equals V composed with T inverse composed with Phi of x">F<sub>Φ</sub>(x) = V(T<sup>−1</sup>(Φ(x)))</div><p>Each instance combines a physical energy V, minimizer placement T and representation map Φ on Ω = [−1, 1]<sup>D</sup>, with D ≥ 2. Admissible maps preserve the box and satisfy |det DΦ| = 1.</p><dl class="guarantees"><div><dt>Known optimum</dt><dd>F* = 0, with a known minimizer carried through the inverse maps.</dd></div><div><dt>Uniform measure</dt><dd>Target-sublevel volumes and uniform-sampling fitness distributions are unchanged for a fixed source.</dd></div><div><dt>Critical points</dt><dd>Smooth invertibility preserves stationary points; Hessian congruence preserves the types of nondegenerate interior critical points.</dd></div></dl><p class="technical-note">Guarantees apply to admissible instances and maps. Critical-point preservation concerns Hessian inertia; it does not imply identical Hessian matrices or eigenvalues.</p><a class="text-link" href="https://arxiv.org/abs/2612.08162" target="_blank" rel="noopener noreferrer">Read the construction and proofs</a></div></details>
+    </section>
+
+    <section id="families" class="family-section section">
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow muted">THE ENERGY COLLECTION</p><h2>Five families.<br>Many ways to challenge search.</h2></div><p>Explore the mechanisms behind the generator. Select a family and adjust the illustration to see a characteristic landscape response.</p></div>
+      <div class="explorer">
+        <div class="family-list" role="tablist" aria-label="Physical energy families" aria-orientation="vertical">
+          <button role="tab" id="tab-elastic" aria-controls="family-panel" aria-selected="true" data-family="elastic"><span class="family-glyph" aria-hidden="true">⌁</span><span><strong>Elastic networks</strong><small>Stiffness & coupling</small></span><span class="family-indicator" aria-hidden="true">+</span></button>
+          <button role="tab" id="tab-sextic" aria-controls="family-panel" aria-selected="false" tabindex="-1" data-family="sextic"><span class="family-glyph" aria-hidden="true">⋈</span><span><strong>Sextic multiwell</strong><small>Barriers & local wells</small></span><span class="family-indicator" aria-hidden="true">+</span></button>
+          <button role="tab" id="tab-pinned" aria-controls="family-panel" aria-selected="false" tabindex="-1" data-family="pinned"><span class="family-glyph" aria-hidden="true">≋</span><span><strong>Pinned lattices</strong><small>Periodicity & pinning</small></span><span class="family-indicator" aria-hidden="true">+</span></button>
+          <button role="tab" id="tab-disordered" aria-controls="family-panel" aria-selected="false" tabindex="-1" data-family="disordered"><span class="family-glyph" aria-hidden="true">⁙</span><span><strong>Disordered fields</strong><small>Defects & heterogeneity</small></span><span class="family-indicator" aria-hidden="true">+</span></button>
+          <button role="tab" id="tab-landau" aria-controls="family-panel" aria-selected="false" tabindex="-1" data-family="landau"><span class="family-glyph" aria-hidden="true">ω</span><span><strong>Landau transitions</strong><small>Single & split wells</small></span><span class="family-indicator" aria-hidden="true">+</span></button>
+        </div>
+        <div class="family-panel" id="family-panel" role="tabpanel" aria-labelledby="tab-elastic" tabindex="0">
+          <div class="family-panel-top"><span class="small-label">INTERACTIVE ILLUSTRATION</span><button class="reset-view" id="reset-view" type="button">Reset view</button></div>
+          <canvas id="family-landscape" aria-label="Illustrative elastic-network energy surface. Drag to rotate the view."></canvas>
+          <p class="canvas-hint">Drag to rotate <span>2D source illustration</span></p>
+          <div class="family-copy"><div class="family-copy-heading"><h3 id="family-name">Nonlinear elastic network</h3><span id="family-type">Coupled convex energy</span></div><p id="family-description">Anchored displacements and nonlinear spring interactions create a coupled energy. Stiffness and interaction controls change the basin geometry.</p><div class="slider-row"><label for="mechanism" id="mechanism-label">Coupling</label><input id="mechanism" type="range" min="0" max="100" value="45"><output for="mechanism" id="mechanism-value">Moderate</output></div><details class="family-detail"><summary>Physical controls and search questions <span class="expand-symbol" aria-hidden="true"></span></summary><div id="family-details"><p><strong>Controls:</strong> anchor stiffness, nonlinear coefficients, graph connectivity and edge coupling.</p><p><strong>Investigate:</strong> how variable interactions and basin anisotropy affect search.</p></div></details><p class="illustration-note">These simplified surfaces illustrate the family mechanisms. Exact seeded benchmark instances and admissible controls are defined in the paper and source repository.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section wrap research" id="research"><div class="section-heading"><div><p class="eyebrow muted">DESIGNED FOR INVESTIGATION</p><h2>Beyond a final score.</h2></div><p>Examine target attainment, solution quality and representation sensitivity together, with the physical source as the unit of comparison.</p></div>
+      <div class="research-grid"><article><span class="research-mark">REGIMES</span><h3>Map optimization regimes</h3><p>Compare behavior across families, dimensions, physical-control recipes, budgets and target precisions.</p></article><article><span class="research-mark">GEOMETRY</span><h3>Probe representation sensitivity</h3><p>Pair equivalent representations of each source and measure changes in optimizer outcomes. Uniform random search supplies a distributional reference.</p></article><article><span class="research-mark">REPRODUCIBILITY</span><h3>Make comparisons reproducible</h3><p>Keep source, placement and geometry seeds explicit. Retain the same target scale across representations and group repeated trials by source.</p></article></div>
+      <details class="study-details"><summary><span><strong>The study at a glance</strong><span>300 sources · 3,100 configurations · 99,200 optimizer trials</span></span><span class="expand-symbol" aria-hidden="true"></span></summary><div class="study-body"><dl><div><dt>Physical-source families</dt><dd>5</dd></div><div><dt>Evaluated dimensions</dt><dd>2, 5 and 10</dd></div><div><dt>Source populations</dt><dd>180 design + 120 held-out</dd></div><div><dt>Reference algorithms</dt><dd>Random, ES, DE and CMA-ES</dd></div><div><dt>Repetitions per configuration</dt><dd>8 per optimizer</dd></div><div><dt>Evaluation budget</dt><dd>200D</dd></div></dl><p>The reported study tests the generator on these dimensions and protocols. The construction supports further dimensions satisfying its admissibility conditions.</p><a class="text-link" href="https://arxiv.org/abs/2612.08162" target="_blank" rel="noopener noreferrer">Explore the experimental evidence</a></div></details>
+    </section>
+
+    <section class="section resource-section" id="resources"><div class="wrap"><div class="section-heading"><div><p class="eyebrow muted">FROM READING TO RESEARCH</p><h2>Start with the source.</h2></div><p>The project repository and paper bring together the implementation and mathematical foundation of PHYBORA.</p></div><div class="resource-grid"><article class="code-resource"><div class="resource-top"><span class="small-label">IMPLEMENTATION</span><span class="resource-symbol" aria-hidden="true">&lt;/&gt;</span></div><h3>Build your own experiments.</h3><p>Use the project repository for source code, usage information and reproducible benchmark resources.</p><div class="command"><code id="clone-command">git clone https://github.com/rohitsalgotra/PHYBORA.git</code><button id="copy-command" type="button" aria-label="Copy Git clone command">Copy</button></div><div class="actions"><a class="button primary" href="https://github.com/rohitsalgotra/PHYBORA" target="_blank" rel="noopener noreferrer">Open GitHub repository</a><a class="text-link" href="https://github.com/rohitsalgotra/PHYBORA/archive/refs/heads/main.zip">Download code ZIP</a></div></article><article class="paper-resource"><div class="resource-top"><span class="small-label">RESEARCH PAPER</span><span class="paper-badge">arXiv · 2026</span></div><h3>PHYBORA</h3><p class="paper-title">A Physics-Derived Benchmark Generator for Optimization Regime Analysis</p><p class="paper-author">Rohit Salgotra</p><p>Energy constructions, analytic guarantees, optimizer diagnostics and comparisons with BBOB, GNBG and MA-BBOB.</p><div class="actions"><a class="button outline" href="https://arxiv.org/abs/2612.08162" target="_blank" rel="noopener noreferrer">Read on arXiv</a><a class="text-link" href="#citation">Cite this work</a></div></article></div>
+      <div class="citation" id="citation"><div class="citation-header"><div><p class="eyebrow muted">USE PHYBORA IN YOUR WORK</p><h3>A reference for your research.</h3></div><div class="citation-tools"><label class="visually-hidden" for="citation-format">Citation format</label><select id="citation-format"><option value="bibtex">BibTeX</option><option value="ris">RIS</option><option value="apa">APA / plain text</option><option value="csl">CSL JSON</option></select><button class="small-button" id="copy-citation" type="button">Copy</button><a class="small-button" id="download-citation" href="citations/phybora.bib" download>Download</a></div></div><pre id="citation-text" tabindex="0">@misc{salgotra2026phybora,
+  title = {PHYBORA: A Physics-Derived Benchmark Generator for Optimization Regime Analysis},
+  author = {Salgotra, Rohit},
+  year = {2026},
+  eprint = {2612.08162},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.NE},
+  doi = {10.48550/arXiv.2612.08162},
+  url = {https://arxiv.org/abs/2612.08162}
+}</pre></div></div></section>
+
+    <section class="section wrap faq" id="questions"><div><p class="eyebrow muted">A FEW USEFUL DISTINCTIONS</p><h2>Good questions<br>before you begin.</h2></div><div class="faq-list"><details><summary>Is PHYBORA a fixed list of functions?<span class="expand-symbol" aria-hidden="true"></span></summary><p>It is a configurable generator. An instance is defined by a family, dimension, admissible controls and reproducible source, placement and representation seeds. Published experiments are sampled populations from that construction.</p></details><details><summary>Can I increase the dimension?<span class="expand-symbol" aria-hidden="true"></span></summary><p>Yes. The construction is defined for D ≥ 2, subject to family and mapping admissibility. Computational cost also depends on the interaction graph, defects and number of coordinate maps. The reported optimizer study covers D = 2, 5 and 10.</p></details><details><summary>What stays fixed across representations?<span class="expand-symbol" aria-hidden="true"></span></summary><p>For a fixed source, admitted maps preserve the domain, optimum value, target-sublevel volumes and uniform-sampling fitness distribution. Stationary points correspond under the maps; nondegenerate critical-point types are preserved. Coordinate geometry and numerical Hessian values can change.</p></details><details><summary>Do more local minima always mean a harder problem?<span class="expand-symbol" aria-hidden="true"></span></summary><p>No. Difficulty depends on the optimizer, dimension, evaluation budget and target precision. The sextic and pinned-lattice families illustrate why counting minima alone is not enough to explain search behavior.</p></details></div></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-collection">
+      <p class="eyebrow muted">KEEP EXPLORING</p>
+      <div class="related-tiles" aria-label="Projects, creator and research community">
+        <a class="related-tile" href="#top" aria-label="PHYBORA home">
+          <span class="related-art"><img src="assets/phybora-mark.png" alt="PHYBORA logo" loading="lazy"></span>
+          <small>THE PROJECT</small><strong>PHYBORA</strong><span>Physics × optimization</span>
+        </a>
+        <a class="related-tile" href="https://dsmlossf.github.io/GNBG-Competition-2027/" target="_blank" rel="noopener noreferrer">
+          <span class="related-art"><img src="assets/gnbg-mark.png" alt="GNBG logo" loading="lazy"></span>
+          <small>COMPETITIONS</small><strong>GNBG</strong><span>Numerical global optimization</span>
+        </a>
+        <a class="related-tile creator-tile" href="https://rohitsalgotra.github.io/" target="_blank" rel="noopener noreferrer">
+          <span class="related-art"><img src="assets/rohit.jpg" alt="Rohit Salgotra" loading="lazy"></span>
+          <small>CREATED BY</small><strong>Rohit Salgotra</strong><span>Research profile</span>
+        </a>
+        <a class="related-tile ecxplain-related" href="https://ecxplain.github.io/" target="_blank" rel="noopener noreferrer">
+          <span class="related-art"><img src="assets/ecxplain-logo.png" alt="EcXplain logo" loading="lazy"></span>
+          <small>WORKSHOP</small><strong>EcXplain</strong><span>Search dynamics & explanations</span>
+        </a>
+        <a class="related-tile" href="https://ace-ssf.github.io/" target="_blank" rel="noopener noreferrer">
+          <span class="related-art"><img src="assets/ace-transparent.png" alt="ACE logo" loading="lazy"></span>
+          <small>COMMUNITY</small><strong>ACE</strong><span>AI, Computation & Evolution</span>
+        </a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 PHYBORA</span><a href="mailto:nicresearchgroup@gmail.com">nicresearchgroup@gmail.com</a><a href="#top">Back to top</a></div>
+  </footer>
+  <div class="toast" role="status" id="toast" aria-live="polite"></div>
+  <noscript><div class="noscript">The first energy-family overview and all research links are available without JavaScript. Enable JavaScript for the interactive explorer and citation tools.</div></noscript>
+</body>
+</html>
