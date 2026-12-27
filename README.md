@@ -16,7 +16,11 @@ Source variation changes the underlying energy. Representation variation keeps t
 
 Project website: https://phybora.github.io/
 
-Source repository: https://github.com/rohitsalgotra/PHYBORA
+Source repository: https://github.com/phybora/phybora
+
+Python package: https://pypi.org/project/phybora-benchmark/
+
+API and usage guide: https://phybora.github.io/api.html
 
 Paper: https://arxiv.org/abs/2612.08162
 
@@ -54,3 +58,5 @@ The canvas surfaces are simplified, educational illustrations of the five mechan
 The supplied logo has a transparent background. No license for the scientific code is inferred or changed by this website package; consult the source repository for its licensing terms.
 
 The footer contains five equal-size linked tiles: PHYBORA, GNBG competitions, Rohit Salgotra (created by, in the centre), EcXplain and ACE. On smaller screens the single row scrolls horizontally.
+
+The standalone `api.html` guide uses the existing visual identity and publishes the installed-package, Python, CLI, optimizer adapter and local HTTP API instructions. It does not execute the Python benchmark on GitHub Pages. The package code and benchmark edition remain in the separate source repository.

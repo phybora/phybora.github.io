@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b171c">
+  <meta name="description" content="Install PHYBORA, generate reproducible continuous optimization problems, run optimizers, integrate external algorithms and use the optional local REST API.">
+  <link rel="canonical" href="https://phybora.github.io/api.html">
+  <link rel="icon" href="assets/phybora-mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="api.css">
+  <script defer src="api.js"></script>
+  <title>API &amp; usage — PHYBORA</title>
+</head>
+<body class="api-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header wrap api-header">
+    <a class="brand" href="index.html" aria-label="PHYBORA home"><img src="assets/phybora-mark.png" alt=""><span>PHYBORA<small>PHYSICS × OPTIMIZATION</small></span></a>
+    <nav class="api-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#families">Energy families</a>
+      <a href="api.html" aria-current="page">API &amp; usage</a>
+      <a href="https://github.com/phybora/phybora" class="nav-code">Source code</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="api-intro" id="top">
+      <div>
+        <p class="eyebrow muted">DEVELOPER DOCUMENTATION</p>
+        <h1>Use PHYBORA<br><em>in your research.</em></h1>
+        <p class="api-lead">Generate physics-derived objectives, compare optimization algorithms under your own experimental settings, and integrate new algorithms without modifying the benchmark engine.</p>
+        <div class="actions">
+          <a class="button primary" href="#install">Quick start</a>
+          <a class="button outline" href="https://pypi.org/project/phybora-benchmark/">View on PyPI</a>
+        </div>
+      </div>
+      <aside class="api-release" aria-label="Release information">
+        <dl>
+          <div><dt>Scientific edition</dt><dd>PHYBORA-v1.0</dd></div>
+          <div><dt>Public package</dt><dd><code>phybora-benchmark</code></dd></div>
+          <div><dt>Software release</dt><dd>1.0.0rc7 <span>Release candidate</span></dd></div>
+          <div><dt>Runtime</dt><dd>Python ≥ 3.10</dd></div>
+          <div><dt>Code licence</dt><dd><a href="https://github.com/phybora/phybora/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+        </dl>
+      </aside>
+    </section>
+    <div class="api-layout">
+      <aside class="api-toc" aria-label="On this page">
+        <p>On this page</p>
+        <nav aria-label="API documentation contents">
+          <a href="#install">Installation</a>
+          <a href="#python">Python quick start</a>
+          <a href="#families">Benchmark families</a>
+          <a href="#optimizers">Optimizers and budgets</a>
+          <a href="#campaigns">CLI and campaigns</a>
+          <a href="#external">External algorithms</a>
+          <a href="#versions">Editions and variants</a>
+          <a href="#rest">Optional HTTP API</a>
+          <a href="#reproduce">Reproducibility</a>
+        </nav>
+      </aside>
+      <article class="api-content">
+        <section id="install">
+          <h2>Installation</h2>
+          <p>Use an isolated Python environment for each research project. Install the public release candidate from PyPI, not a copy of the source code.</p>
+          <div class="api-code"><div><span>Terminal</span><button type="button" data-copy="install-code">Copy</button></div><pre><code id="install-code">python -m pip install phybora-benchmark==1.0.0rc7
+python -m phybora --version
+python -m phybora list
+python -m phybora algorithms</code></pre></div>
+          <p>The command works on Windows, macOS and Linux where compatible NumPy and SciPy wheels are available. On Windows, use <code>python -m phybora</code> if the scripts directory is not on PATH.</p>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">Extra</th><th scope="col">Adds</th></tr></thead><tbody>
+            <tr><td><code>optimizers</code></td><td>Optional pycma CMA-ES adapter dependency.</td></tr>
+            <tr><td><code>rest</code></td><td>FastAPI, Pydantic and Uvicorn for the HTTP service.</td></tr>
+            <tr><td><code>analysis</code></td><td>Pandas and Matplotlib for analysis.</td></tr>
+          </tbody></table></div>
+          <div class="api-code"><div><span>Terminal · optional CMA-ES</span><button type="button" data-copy="cma-code">Copy</button></div><pre><code id="cma-code">python -m pip install "phybora-benchmark[optimizers]==1.0.0rc7"</code></pre></div>
+          <p class="api-note">The extras make additional dependencies available locally; installing them does not modify the GitHub repository, PyPI release or benchmark definitions.</p>
+        </section>
+        <section id="python">
+          <h2>Python quick start</h2>
+          <p>The package is imported as <code>phybora</code>. Every instance has a known optimum value of zero, a callable objective and a reproducible generation configuration.</p>
+          <div class="api-code"><div><span>Python</span><button type="button" data-copy="python-code">Copy</button></div><pre><code id="python-code">import phybora
+
+problem = phybora.generate(
+    "elastic_network", dimension=10, seed=42,
+    version="PHYBORA-v1.0",
+    placement_seed=1409, geometry_seed=7,
+    pattern="overlap", strength=1.4,
+)
+
+print(problem.bounds)
+print(problem.optimum)
+print(problem(problem.minimizer))
+X, y = problem.sample(100, seed=21)
+
+problem.save("instance.json")
+replayed = phybora.load("instance.json")</code></pre></div>
+          <p>Use <code>problem(x)</code> for a single D-vector or an N-by-D array. Input coordinates must lie in [−1, 1]. The <code>sample()</code> method returns sampled points and their objective values; <code>save()</code> stores the configuration and fingerprints.</p>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">Generation setting</th><th scope="col">Purpose</th></tr></thead><tbody>
+            <tr><td><code>family</code>, <code>dimension</code></td><td>Choose the energy mechanism and number of coordinates (D ≥ 2).</td></tr>
+            <tr><td><code>seed</code>, <code>placement_seed</code>, <code>geometry_seed</code></td><td>Independently control source, minimizer placement and representation. When omitted, the placement seed defaults to the source seed.</td></tr>
+            <tr><td><code>pattern</code></td><td><code>identity</code>, <code>local</code>, <code>disjoint</code> or <code>overlap</code>.</td></tr>
+            <tr><td><code>strength</code></td><td>Representation strength, subject to the engine's admissible interval of 0–3.</td></tr>
+            <tr><td><code>mode</code>, <code>regime</code>, <code>controls</code></td><td>Free or anchored map; family regime and admissible physical controls.</td></tr>
+          </tbody></table></div>
+          <p><a class="text-link" href="https://github.com/phybora/phybora/blob/main/docs/PYTHON_API.md">Full Python API and parameters</a></p>
+        </section>
+        <section id="families">
+          <h2>Benchmark families</h2>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">API identifier</th><th scope="col">Physical mechanism</th></tr></thead><tbody>
+            <tr><td><code>elastic_network</code></td><td>Elastic network: stiffness and nonlinear coupling.</td></tr>
+            <tr><td><code>morse_multiwell</code></td><td>Sextic multiwell: competing wells and barriers. The historical identifier is retained.</td></tr>
+            <tr><td><code>pinned_lattice</code></td><td>Periodic pinning and lattice interactions.</td></tr>
+            <tr><td><code>disordered_field</code></td><td>Localized defects and heterogeneity.</td></tr>
+            <tr><td><code>landau_transition</code></td><td>Single, mixed and split wells.</td></tr>
+          </tbody></table></div>
+          <p>There is no fixed list of only five function instances. Each family can produce many admissible parameterized and seeded objectives in multiple dimensions.</p>
+          <p><a class="text-link" href="index.html#families">Explore the family illustrations</a></p>
+        </section>
+        <section id="optimizers">
+          <h2>Optimizers and evaluation budgets</h2>
+          <p>PHYBORA supplies reference optimizers and adapters. They are not claims of exact reproduction of every published algorithm variant.</p>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">ID</th><th scope="col">Method</th><th scope="col">Availability</th></tr></thead><tbody>
+            <tr><td><code>random</code></td><td>Uniform random search</td><td>Base</td></tr>
+            <tr><td><code>es</code></td><td>Adaptive (1+1)-ES</td><td>Base</td></tr>
+            <tr><td><code>de</code></td><td>DE/rand/1/bin</td><td>Base</td></tr>
+            <tr><td><code>pso</code></td><td>Global-best PSO</td><td>Base</td></tr>
+            <tr><td><code>ga</code></td><td>Steady-state real-coded GA</td><td>Base</td></tr>
+            <tr><td><code>scipy-de</code></td><td>SciPy differential_evolution</td><td>Base dependency</td></tr>
+            <tr><td><code>cmaes</code></td><td>pycma CMA-ES</td><td>Optimizer extra</td></tr>
+          </tbody></table></div>
+          <div class="api-code"><div><span>Python</span><button type="button" data-copy="run-code">Copy</button></div><pre><code id="run-code">import phybora
+
+p = phybora.generate("elastic_network", dimension=20, seed=42)
+r = phybora.run(p, "de", budget=100_000, seed=7)
+print(r.nfe, r.best_value, r.error, r.status)
+r.save("run.json")</code></pre></div>
+          <aside class="api-callout"><strong>Researcher-defined budgets</strong><p>There is no PHYBORA-imposed maximum evaluation budget or repetition count. Each evaluated point consumes one function evaluation; a batch consumes one per row. Oversized batches are rejected atomically and early termination is recorded rather than padded. Algorithm-specific initialization requirements still apply.</p></aside>
+        </section>
+        <section id="campaigns">
+          <h2>CLI and experiment campaigns</h2>
+          <p>Run reproducible multi-algorithm, multi-seed campaigns from the terminal or Python. Select the families, dimensions, seeds, repetitions and budget you need.</p>
+          <div class="api-code"><div><span>Terminal · example campaign</span><button type="button" data-copy="cli-code">Copy</button></div><pre><code id="cli-code">python -m phybora run v1 --algorithm de pso ga --families elastic_network landau_transition --dimensions 5 10 --runs 3 --budget 10000 --out results/demo</code></pre></div>
+          <div class="api-code"><div><span>Python · same experiment design</span><button type="button" data-copy="campaign-code">Copy</button></div><pre><code id="campaign-code">import phybora
+
+summary = phybora.run_experiment(
+    version="PHYBORA-v1.0",
+    families=["elastic_network", "landau_transition"],
+    dimensions=[5, 10],
+    instance_seeds=[0],
+    algorithms=["de", "pso", "ga"],
+    runs=3, budget=10_000,
+    out="results/python-demo",
+)
+print(summary)</code></pre></div>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">Output</th><th scope="col">Contents</th></tr></thead><tbody>
+            <tr><td><code>plan.json</code></td><td>Experiment design, configurations and environment.</td></tr>
+            <tr><td><code>results.csv</code></td><td>One row per run, recorded evaluations, error and outcome.</td></tr>
+            <tr><td><code>runs.jsonl</code></td><td>Detailed run records, metadata, and convergence traces.</td></tr>
+            <tr><td><code>summary.json</code></td><td>Planned, completed, full-budget, early and failed runs.</td></tr>
+          </tbody></table></div>
+          <p>Choose a new output directory; PHYBORA never overwrites an existing campaign folder. Campaigns run serially; use independent output directories for external parallel scheduling.</p>
+        </section>
+        <section id="external">
+          <h2>Integrate your own algorithm</h2>
+          <p>Supply an objective-only callable. The adapter receives the dimension, bounds, explicit budget and seed. It can evaluate candidates but should not inspect the benchmark's private internals.</p>
+          <div class="api-code"><div><span>Python · my_adapter.py</span><button type="button" data-copy="adapter-code">Copy</button></div><pre><code id="adapter-code">import numpy as np
+
+def optimize(objective, dimension, bounds, budget, seed):
+    rng = np.random.default_rng(seed)
+    while objective.remaining:
+        n = min(128, objective.remaining)
+        X = rng.uniform(bounds[:, 0], bounds[:, 1],
+                        size=(n, dimension))
+        objective(X)</code></pre></div>
+          <div class="api-code"><div><span>Terminal · using a reviewed local adapter</span><button type="button" data-copy="adapter-cli">Copy</button></div><pre><code id="adapter-cli">python -m phybora run v1 --algorithm my_adapter:optimize --algorithm-path . --family elastic_network --dimension 10 --budget 10000 --out results/external</code></pre></div>
+          <p>For algorithms in other repositories, explicitly install or clone a reviewed upstream release or commit and provide its <code>module:callable</code> adapter. Independently packaged plugins can use the <code>phybora.optimizers</code> entry-point group. The runner does not automatically download or execute arbitrary remote code. Respect upstream licences and record the exact revision.</p>
+          <p><a class="text-link" href="https://github.com/phybora/phybora/blob/main/docs/OPTIMIZERS.md">Full optimizer adapter and plugin guide</a></p>
+        </section>
+        <section id="versions">
+          <h2>Editions and future variants</h2>
+          <p>Scientific edition identifiers are separate from Python package release numbers. The current official scientific edition is <code>PHYBORA-v1.0</code>; 1.0.0rc7 is the published software release candidate.</p>
+          <div class="api-code"><div><span>Python</span><button type="button" data-copy="catalog-code">Copy</button></div><pre><code id="catalog-code">import phybora
+print(phybora.list_suites())
+print(phybora.list_variants())
+print(phybora.describe("PHYBORA-v1.0"))</code></pre></div>
+          <p>New numbered editions and independently named variants can be registered with unique identifiers and optional lineage. The current package does not advertise or ship unfinished future scientific editions.</p>
+          <p><a class="text-link" href="https://github.com/phybora/phybora/blob/main/docs/EXTENSIONS.md">Edition and variant extension guide</a></p>
+        </section>
+        <section id="rest">
+          <h2>Optional local HTTP API</h2>
+          <p>PHYBORA's HTTP adapter uses the same Python engine. The official static website does not compute benchmark objectives or host a public REST service. Run a local service if you need programmatic HTTP access.</p>
+          <div class="api-code"><div><span>Terminal</span><button type="button" data-copy="rest-code">Copy</button></div><pre><code id="rest-code">python -m pip install "phybora-benchmark[rest]==1.0.0rc7"
+python -m uvicorn phybora.rest:app --host 127.0.0.1 --port 8000</code></pre></div>
+          <p>Open <a href="http://127.0.0.1:8000/docs" class="text-link">local interactive OpenAPI docs</a> after starting the server.</p>
+          <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Purpose</th></tr></thead><tbody>
+            <tr><td>GET</td><td><code>/health</code></td><td>Service health.</td></tr>
+            <tr><td>GET</td><td><code>/versions</code></td><td>Official registered editions and variants.</td></tr>
+            <tr><td>GET</td><td><code>/v1/families</code></td><td>Energy families and service limits.</td></tr>
+            <tr><td>POST</td><td><code>/v1/instances</code></td><td>Generate instance metadata.</td></tr>
+            <tr><td>POST</td><td><code>/v1/evaluate</code></td><td>Evaluate a batch of points.</td></tr>
+            <tr><td>POST</td><td><code>/v1/sample</code></td><td>Generate deterministic samples.</td></tr>
+          </tbody></table></div>
+          <div class="api-code"><div><span>JSON · POST /v1/evaluate</span><button type="button" data-copy="rest-json">Copy</button></div><pre><code id="rest-json">{
+  "config": {
+    "family": "elastic_network",
+    "dimension": 2,
+    "seed": 42,
+    "placement_seed": 1409,
+    "pattern": "local",
+    "strength": 1.4
+  },
+  "points": [[0, 0], [0.2, -0.2]]
+}</code></pre></div>
+          <p class="api-note">The HTTP adapter limits dimension to 80 and batch size to 4,096 for service resource control. These are not evaluation-budget or dimension ceilings on the local Python benchmark. Long-running optimizer campaigns and external algorithm execution remain local.</p>
+          <p><a class="text-link" href="https://github.com/phybora/phybora/blob/main/docs/REST_API.md">HTTP API and deployment guide</a></p>
+        </section>
+        <section id="reproduce">
+          <h2>Reproducibility and citation</h2>
+          <p>Record the scientific edition, package version, seeds, family, physical controls, representation, problem fingerprints, evaluation budget, algorithm revision and numerical environment. Saving and loading a configuration checks the generated manifest; cross-platform floating-point differences can affect raw hashes. The source repository retains strict and portable archived-fingerprint verification.</p>
+          <p>The public benchmark and its code are available for independent use and redistribution under GPL-3.0-only. Cite the scientific work when reporting results.</p>
+          <div class="api-links">
+            <a href="https://github.com/phybora/phybora/blob/main/docs/REPRODUCIBILITY.md">Reproduction guide</a>
+            <a href="https://github.com/phybora/phybora/blob/main/docs/INSTALLATION_TESTS.md">Installation tests</a>
+            <a href="https://github.com/phybora/phybora/blob/main/CITATION.cff">Software citation</a>
+            <a href="index.html#citation">Paper citation</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap footer-bottom"><span>© 2026 PHYBORA · Rohit Salgotra</span><a href="https://github.com/phybora/phybora">GitHub</a><a href="https://pypi.org/project/phybora-benchmark/">PyPI</a><a href="#top">Back to top</a></div></footer>
+  <p id="api-copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>
